@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Engrana Software, S.A.S. (SIP-001) — Desarrollo de Sistemas de Información Personalizados y Modulares para MiPyMEs. Gobierno de TI, SLA, Continuidad ISO 22301 y Centro de Documentación PDF." />
+  <title>Engrana Software, S.A.S. · Sistemas Modulares y Gobierno de TI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Cpath d='M26 14h12l2 6.2a14 14 0 0 1 4.4 2.5l6-2.2 6 10.4-4.8 4.1a14 14 0 0 1 0 5l4.8 4.1-6 10.4-6-2.2a14 14 0 0 1-4.4 2.5L38 58H26l-2-6.2a14 14 0 0 1-4.4-2.5l-6 2.2-6-10.4 4.8-4.1a14 14 0 0 1 0-5L7.6 27.9l6-10.4 6 2.2A14 14 0 0 1 24 20.2L26 14zm6 11a11 11 0 1 0 0 22 11 11 0 0 0 0-22z' fill='%2306b6d4'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Barra de navegación -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Inicio Engrana Software">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="10" fill="url(#brandGrad)" />
+            <path d="M16.5 9h7l1.2 3.8a8.5 8.5 0 0 1 2.7 1.6l3.7-1.4 3.5 6-2.9 2.6a8.6 8.6 0 0 1 0 3.2l2.9 2.6-3.5 6-3.7-1.4a8.5 8.5 0 0 1-2.7 1.6L23.5 31h-7l-1.2-3.8a8.5 8.5 0 0 1-2.7-1.6l-3.7 1.4-3.5-6 2.9-2.6a8.6 8.6 0 0 1 0-3.2l-2.9-2.6 3.5-6 3.7 1.4a8.5 8.5 0 0 1 2.7-1.6L16.5 9Zm3.5 6.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4Z" fill="#fff"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#06b6d4"/>
+                <stop offset="1" stop-color="#4f46e5"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Engrana Software</strong>
+          <small>S.A.S. · Servicio SIP-001</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#solucion">Solución Modular</a>
+        <a href="#cotizador">Cotizador</a>
+        <a href="#arquitectura">Arquitectura</a>
+        <a href="#gobierno">Gobierno TI</a>
+        <a href="#documentos">PDFs</a>
+        <a href="#contacto">Soporte</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+          <span class="theme-icon-dark" aria-hidden="true">☀️</span>
+          <span class="theme-icon-light" aria-hidden="true">🌙</span>
+        </button>
+        <a href="#documentos" class="btn btn-sm btn-primary hide-mobile">Descargar PDFs</a>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="pill-badge">
+            <span class="dot"></span>
+            Catálogo SIP-001 · MiPyMEs en México · Sin licencias por usuario
+          </div>
+          <h1>Sistemas de información <span class="gradient-text">a tu medida</span>, construidos por módulos.</h1>
+          <p class="hero-lead">
+            <strong>Engrana Software, S.A.S.</strong> diseña e implementa plataformas web seguras y escalables para que micro, pequeñas y medianas empresas dejen atrás las hojas de cálculo y paguen únicamente por los módulos que necesitan.
+          </p>
+          <div class="hero-cta">
+            <a href="#cotizador" class="btn btn-primary">Configurar mi sistema</a>
+            <a href="#documentos" class="btn btn-outline">Centro de PDFs (10 docs)</a>
+            <a href="#gobierno" class="btn btn-ghost">Explorar Gobierno TI →</a>
+          </div>
+          <div class="hero-trust">
+            <span>✓ Pago único (40 / 30 / 30%)</span>
+            <span>✓ Garantía de 60 días</span>
+            <span>✓ Disponibilidad SLA ≥ 99%</span>
+            <span>✓ Soporte local en español</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <span class="mono-tag">RESUMEN EJECUTIVO · SIP-001</span>
+            <span class="status-live">ISO 22301 &amp; ITIL</span>
+          </div>
+          <div class="kpi-mini-grid">
+            <div class="kpi-mini">
+              <strong>-25%</strong>
+              <span>Tiempo de desarrollo con Núcleo Base reutilizable</span>
+            </div>
+            <div class="kpi-mini">
+              <strong>$0 / mes</strong>
+              <span>En licencias por usuario (pago único por sistema)</span>
+            </div>
+            <div class="kpi-mini">
+              <strong>≥ 99%</strong>
+              <span>Disponibilidad SLA mensual en ventana operativa</span>
+            </div>
+            <div class="kpi-mini">
+              <strong>≤ 1.5 h</strong>
+              <span>Restablecimiento ante incidencias críticas</span>
+            </div>
+          </div>
+          <div class="hero-card-footer">
+            <div>
+              <small>Mercado objetivo principal</small>
+              <strong>~240,000 PyMEs en México (INEGI 2024)</strong>
+            </div>
+            <a href="#arquitectura" class="mini-link">Ver arquitectura →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 1: Solución Modular y Comparativa -->
+    <section class="section" id="solucion">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Catálogo Modular Adaptable</span>
+          <h2>Un núcleo sólido + seis módulos independientes que crecen contigo</h2>
+          <p>Haz clic en cualquier módulo para explorar sus funcionalidades y cómo se adapta sin obligarte a cambiar la forma en que opera tu empresa.</p>
+        </div>
+
+        <div class="modules-layout">
+          <div class="modules-grid" id="modulesGrid" role="tablist" aria-label="Módulos de Engrana Software"></div>
+          <aside class="module-detail card" id="moduleDetail" aria-live="polite"></aside>
+        </div>
+
+        <div class="sub-block">
+          <div class="sub-header">
+            <h3>¿Por qué Engrana Software frente a un ERP comercial o un freelance?</h3>
+            <p>Comparativa basada en el Estudio de Mercado del Caso de Negocio (INEGI 2024, Select 2025, Odoo Pricing).</p>
+          </div>
+          <div class="table-wrap card">
+            <table class="data-table" id="competitorTable">
+              <thead>
+                <tr>
+                  <th>Alternativa</th>
+                  <th>Inversión / Costo de referencia</th>
+                  <th>Licencias por usuario</th>
+                  <th>Adaptación y crecimiento</th>
+                  <th>Garantía y soporte</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 2: Configurador y Cotizador Interactivo -->
+    <section class="section section-alt" id="cotizador">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Simulador Comercial</span>
+          <h2>Configura tu paquete y calcula tu inversión</h2>
+          <p>Selecciona un paquete base, módulos adicionales, integraciones API y póliza de mantenimiento opcional para estimar inversión, esquema de pagos y ahorro frente a ERPs por usuario.</p>
+        </div>
+
+        <div class="configurator-grid">
+          <div class="config-controls card">
+            <div class="control-group">
+              <h4>1. Paquete base (Núcleo + garantía de 60 días)</h4>
+              <div class="package-selector" id="packageSelector"></div>
+            </div>
+
+            <div class="control-group">
+              <h4>2. Módulos adicionales e integraciones API</h4>
+              <div class="range-row">
+                <label for="extraModulesRange">
+                  <span>Módulos adicionales independientes (<small>$18,000 MXN c/u desde</small>)</span>
+                  <strong id="extraModulesVal">0</strong>
+                </label>
+                <input type="range" id="extraModulesRange" min="0" max="4" value="0" />
+              </div>
+              <div class="range-row">
+                <label for="extraApiRange">
+                  <span>Integraciones API REST adicionales (CFDI, pasarela de pago, contabilidad)</span>
+                  <strong id="extraApiVal">0</strong>
+                </label>
+                <input type="range" id="extraApiRange" min="0" max="3" value="0" />
+                <small class="hint">El Paquete Empresarial ya incluye 1 integración API REST.</small>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <h4>3. Póliza de mantenimiento post-garantía (opcional)</h4>
+              <div class="policy-selector" id="policySelector"></div>
+            </div>
+
+            <div class="control-group">
+              <h4>4. Comparativa contra ERP por usuario</h4>
+              <div class="range-row">
+                <label for="usersCompareRange">
+                  <span>Usuarios en tu empresa</span>
+                  <strong id="usersCompareVal">10 usuarios</strong>
+                </label>
+                <input type="range" id="usersCompareRange" min="5" max="50" step="5" value="10" />
+                <small class="hint">Referencia Odoo Estándar: ~US$35/usuario/mes (~$700 MXN/usuario/mes a tipo de cambio referencial 20 MXN/USD).</small>
+              </div>
+            </div>
+          </div>
+
+          <aside class="config-summary card" id="quoteSummary" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 3: Arquitectura, Contratación y Cronograma -->
+    <section class="section" id="arquitectura">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Ingeniería y Metodología</span>
+          <h2>Arquitectura en tres capas y proceso de implementación</h2>
+          <p>Monolito modular desplegado en contenedores con una instancia aislada por cliente. Haz clic en cada componente para ver sus especificaciones de seguridad y operación.</p>
+        </div>
+
+        <div class="arch-layout">
+          <div class="arch-diagram card">
+            <div class="arch-layer">
+              <span class="layer-label">Capa de Presentación</span>
+              <button class="arch-node active" data-node="usuarios" type="button">
+                <strong>Usuarios de la Empresa</strong>
+                <small>PC · Tableta · Móvil (HTTPS/TLS)</small>
+              </button>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">↕ HTTPS / Interfaz Web Responsiva</div>
+            <div class="arch-layer">
+              <span class="layer-label">Capa Lógica (Contenedores por Cliente)</span>
+              <div class="arch-row-2">
+                <button class="arch-node" data-node="nucleo" type="button">
+                  <strong>Núcleo Base</strong>
+                  <small>Usuarios · Roles · Seguridad · Bitácora</small>
+                </button>
+                <button class="arch-node" data-node="modulos" type="button">
+                  <strong>6 Módulos Independientes</strong>
+                  <small>Inventarios · Ventas · Compras · CRM · RH · Reportes</small>
+                </button>
+              </div>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">↕ SQL / API REST / Respaldos</div>
+            <div class="arch-layer">
+              <span class="layer-label">Capa de Datos, Integraciones y Respaldo</span>
+              <div class="arch-row-3">
+                <button class="arch-node" data-node="bd" type="button">
+                  <strong>MySQL / PostgreSQL</strong>
+                  <small>Integridad relacional</small>
+                </button>
+                <button class="arch-node" data-node="apis" type="button">
+                  <strong>APIs Externas</strong>
+                  <small>CFDI · Pagos · Contabilidad</small>
+                </button>
+                <button class="arch-node" data-node="respaldos" type="button">
+                  <strong>Respaldos 3-2-1</strong>
+                  <small>Cifrado externo inmutable</small>
+                </button>
+              </div>
+            </div>
+            <div class="arch-footer-node">
+              <button class="arch-node full" data-node="infra" type="button">
+                <strong>Infraestructura de Desarrollo Engrana</strong>
+                <small>VPS Pruebas · GitHub (2FA + copia espejo) · Figma · Contenedores Docker</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="arch-inspector card" id="archInspector" aria-live="polite"></div>
+        </div>
+
+        <div class="two-col-steps">
+          <div class="card">
+            <h3>Procedimiento de Contratación (6 Pasos)</h3>
+            <ol class="timeline-list" id="hiringStepsList"></ol>
+          </div>
+          <div class="card">
+            <h3>Cronograma Piloto del Servicio (9 Fases)</h3>
+            <div class="roadmap-list" id="roadmapList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 4: Dashboard Interactivo de Gobierno de TI -->
+    <section class="section section-alt" id="gobierno">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Gobierno Corporativo y Gobierno de TI</span>
+          <h2>Transparencia operativa: BSC, SLA, RACI, Riesgos y Continuidad</h2>
+          <p>Explora de forma interactiva los tableros de gestión derivados del Balanced Scorecard, la Cédula de Servicio, la Matriz de Riesgos y los BIA bajo ISO 22301:2012.</p>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Paneles de Gobierno de TI">
+          <button class="tab-btn active" data-tab="bsc" role="tab" aria-selected="true" type="button">Balanced Scorecard y KPIs</button>
+          <button class="tab-btn" data-tab="sla" role="tab" aria-selected="false" type="button">SLA, OLA y Matriz RACI</button>
+          <button class="tab-btn" data-tab="riesgos" role="tab" aria-selected="false" type="button">Activos y Riesgos (20)</button>
+          <button class="tab-btn" data-tab="continuidad" role="tab" aria-selected="false" type="button">Continuidad (BIA) y Finanzas</button>
+        </div>
+
+        <!-- Tab 1: BSC y KPIs -->
+        <div class="tab-panel active" id="tab-bsc" role="tabpanel">
+          <div class="bsc-grid" id="bscGrid"></div>
+          <div class="sub-block">
+            <h3>Indicadores Clave de Desempeño (9 KPIs del Servicio)</h3>
+            <div class="kpi-cards-grid" id="kpisGrid"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: SLA, OLA y RACI -->
+        <div class="tab-panel" id="tab-sla" role="tabpanel">
+          <div class="sla-toolbar">
+            <div>
+              <h3>Acuerdos de Nivel de Servicio (SLA) y Operación (OLA)</h3>
+              <p>Ventana de servicio: lunes a viernes de 9:00 a 18:00 h · Meta de disponibilidad ≥ 99% (máx. 108 min/mes).</p>
+            </div>
+            <label class="switch-label">
+              <input type="checkbox" id="plusSlaToggle" />
+              <span>Simular tiempos con <strong>Póliza Plus</strong> (50% más rápido)</span>
+            </label>
+          </div>
+          <div class="sla-cards-grid" id="slaCards"></div>
+
+          <div class="sub-block">
+            <div class="raci-header">
+              <div>
+                <h3>Matriz RACI de Responsabilidades</h3>
+                <p>Selecciona un rol para resaltar sus responsabilidades (R: Ejecuta · A: Aprueba · C: Consultado · I: Informado).</p>
+              </div>
+              <select id="raciRoleFilter" class="select-input" aria-label="Resaltar rol en matriz RACI">
+                <option value="all">Todos los roles</option>
+                <option value="lp">Líder de proyecto</option>
+                <option value="lt">Líder técnico</option>
+                <option value="dev">Desarrollador junior</option>
+                <option value="ux">Diseñador UX/UI</option>
+                <option value="qa">Tester (QA)</option>
+              </select>
+            </div>
+            <div class="table-wrap card">
+              <table class="data-table raci-table" id="raciTable">
+                <thead>
+                  <tr>
+                    <th>Actividad del Servicio</th>
+                    <th data-col="lp">Líder Proyecto</th>
+                    <th data-col="lt">Líder Técnico</th>
+                    <th data-col="dev">Dev Junior</th>
+                    <th data-col="ux">UX/UI</th>
+                    <th data-col="qa">Tester QA</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Activos y Riesgos -->
+        <div class="tab-panel" id="tab-riesgos" role="tabpanel">
+          <div class="risk-stats-bar" id="riskStatsBar"></div>
+
+          <div class="filter-bar card">
+            <input type="search" id="riskSearch" class="search-input" placeholder="Buscar activo, riesgo o control (ej. base de datos, GitHub, respaldo)..." aria-label="Buscar activos de información" />
+            <select id="riskProcessFilter" class="select-input" aria-label="Filtrar por proceso">
+              <option value="all">Todos los procesos (3)</option>
+              <option value="ENG_DES_01">ENG_DES_01 · Desarrollo</option>
+              <option value="ENG_SOP_02">ENG_SOP_02 · Soporte</option>
+              <option value="ENG_INF_03">ENG_INF_03 · Infraestructura</option>
+            </select>
+            <select id="riskLevelFilter" class="select-input" aria-label="Filtrar por nivel de riesgo">
+              <option value="all">Todos los niveles</option>
+              <option value="high">Riesgo Alto (≥ 300)</option>
+              <option value="medium">Riesgo Medio (100–299)</option>
+              <option value="low">Riesgo Bajo (&lt; 100)</option>
+            </select>
+            <label class="checkbox-pill">
+              <input type="checkbox" id="icOnlyToggle" />
+              <span>Solo Infraestructura Crítica (Grados IV–V)</span>
+            </label>
+          </div>
+
+          <div class="table-wrap card">
+            <table class="data-table" id="risksTable">
+              <thead>
+                <tr>
+                  <th>Prior.</th>
+                  <th>ID / Activo</th>
+                  <th>Proceso</th>
+                  <th>CID</th>
+                  <th>Riesgo (máx 1,125)</th>
+                  <th>Criticidad IC</th>
+                  <th>Controles y Mitigación</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 4: Continuidad BIA y Finanzas -->
+        <div class="tab-panel" id="tab-continuidad" role="tabpanel">
+          <h3>Análisis de Impacto al Negocio (ISO 22301:2012)</h3>
+          <div class="bia-grid" id="biaGrid"></div>
+
+          <div class="sub-block">
+            <h3>Proyección Financiera y Punto de Equilibrio (MXN)</h3>
+            <div class="finance-layout">
+              <div class="finance-highlights card" id="financeHighlights"></div>
+              <div class="table-wrap card">
+                <table class="data-table" id="financeTable">
+                  <thead>
+                    <tr>
+                      <th>Concepto financiero (precios constantes)</th>
+                      <th>Año 1</th>
+                      <th>Año 2</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 5: Centro de Documentación y Descargas PDF -->
+    <section class="section" id="documentos">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Repositorio Documental para Clientes y Auditores</span>
+          <h2>Descarga toda la documentación en PDF</h2>
+          <p>Accede y descarga directamente los 10 documentos oficiales del proyecto: Caso de Negocio, Cédula de Servicio, Balanced Scorecard, Inventario de Activos, Análisis de Riesgos y BIA.</p>
+        </div>
+
+        <div class="docs-controls">
+          <div class="chip-filters" id="docCategoryFilters" role="group" aria-label="Filtrar documentos por categoría">
+            <button class="chip active" data-cat="all" type="button">Todos (10)</button>
+            <button class="chip" data-cat="comercial" type="button">Comercial y Servicio (2)</button>
+            <button class="chip" data-cat="gobierno" type="button">Gobierno de TI (2)</button>
+            <button class="chip" data-cat="riesgos" type="button">Activos, Riesgos y BIA (6)</button>
+          </div>
+          <input type="search" id="docSearch" class="search-input doc-search" placeholder="Filtrar documento por título o tema..." aria-label="Filtrar documentos PDF" />
+        </div>
+
+        <div class="docs-grid" id="docsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Sección 6: Equipo, Mesa de Soporte y Créditos -->
+    <section class="section section-alt" id="contacto">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Equipo Directivo y Atención</span>
+          <h2>Mesa de soporte y contacto directo</h2>
+          <p>Atención en español, directa con los arquitectos y desarrolladores de tu sistema, sin intermediarios.</p>
+        </div>
+
+        <div class="team-grid" id="teamGrid"></div>
+
+        <div class="support-banner card">
+          <div>
+            <span class="mono-tag">MESA DE SOPORTE · GARANTÍA Y PÓLIZAS</span>
+            <h3>¿Listo para agendar un diagnóstico preliminar sin costo?</h3>
+            <p>Escríbenos o llámanos de lunes a viernes de 9:00 a 18:00 h (hora del centro de México). Entregamos propuesta técnica y económica en máximo 5 días hábiles.</p>
+          </div>
+          <div class="support-actions">
+            <a href="mailto:soporte@engrana.mx?subject=Solicitud%20de%20diagn%C3%B3stico%20SIP-001%20-%20Engrana%20Software" class="btn btn-primary">✉ soporte@engrana.mx</a>
+            <a href="tel:5567692423" class="btn btn-outline">☎ 55 6769 2423</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-text">
+          <strong>Engrana Software, S.A.S.</strong>
+          <small>Servicio SIP-001 · Sistemas Personalizados y Modulares</small>
+        </div>
+        <p class="footer-note">
+          Proyecto de Gobierno Corporativo y Gobierno de TI · Instituto Politécnico Nacional (IPN) · Escuela Superior de Cómputo (ESCOM) · Grupo 7CV4 · Prof. Rocío Palacios Solano.
+        </p>
+        <p class="footer-note">
+          Autores: Wilfrido Cruz Merlin · Alan López Hernández · Edgar Sánchez Catarino.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#solucion">Solución Modular</a>
+        <a href="#cotizador">Cotizador</a>
+        <a href="#gobierno">Gobierno de TI</a>
+        <a href="#documentos">Centro de PDFs</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast de notificación -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
