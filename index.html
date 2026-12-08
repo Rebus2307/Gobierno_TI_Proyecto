@@ -72,7 +72,7 @@
           </p>
           <div class="hero-cta">
             <a href="#cotizador" class="btn btn-primary">Configurar mi sistema</a>
-            <a href="#documentos" class="btn btn-outline">Centro de PDFs (10 docs)</a>
+            <a href="#documentos" class="btn btn-outline">Centro de PDFs (11 docs)</a>
             <a href="#gobierno" class="btn btn-ghost">Explorar Gobierno TI →</a>
           </div>
           <div class="hero-trust">
@@ -292,14 +292,14 @@
         <div class="section-header">
           <span class="eyebrow">Gobierno Corporativo y Gobierno de TI</span>
           <h2>Transparencia operativa: BSC, SLA, RACI, Riesgos y Continuidad</h2>
-          <p>Explora de forma interactiva los tableros de gestión derivados del Balanced Scorecard, la Cédula de Servicio, la Matriz de Riesgos y los BIA bajo ISO 22301:2012.</p>
+          <p>Explora de forma interactiva los tableros de gestión derivados del Balanced Scorecard, la Cédula de Servicio, la Matriz de Riesgos, los BIA y el Plan de Continuidad del Negocio (BCP).</p>
         </div>
 
         <div class="tabs-bar" role="tablist" aria-label="Paneles de Gobierno de TI">
           <button class="tab-btn active" data-tab="bsc" role="tab" aria-selected="true" type="button">Balanced Scorecard y KPIs</button>
           <button class="tab-btn" data-tab="sla" role="tab" aria-selected="false" type="button">SLA, OLA y Matriz RACI</button>
           <button class="tab-btn" data-tab="riesgos" role="tab" aria-selected="false" type="button">Activos y Riesgos (20)</button>
-          <button class="tab-btn" data-tab="continuidad" role="tab" aria-selected="false" type="button">Continuidad (BIA) y Finanzas</button>
+          <button class="tab-btn" data-tab="continuidad" role="tab" aria-selected="false" type="button">Continuidad (BIA/BCP) y Finanzas</button>
         </div>
 
         <!-- Tab 1: BSC y KPIs -->
@@ -400,10 +400,44 @@
           </div>
         </div>
 
-        <!-- Tab 4: Continuidad BIA y Finanzas -->
+        <!-- Tab 4: Continuidad BIA/BCP y Finanzas -->
         <div class="tab-panel" id="tab-continuidad" role="tabpanel">
-          <h3>Análisis de Impacto al Negocio (ISO 22301:2012)</h3>
+          <h3>Análisis de Impacto al Negocio (BIA · ISO 22301:2012)</h3>
           <div class="bia-grid" id="biaGrid"></div>
+
+          <div class="sub-block" id="bcpSection">
+            <div class="sub-header">
+              <h3>Plan de Continuidad del Negocio (BCP · ISO 22301:2019)</h3>
+              <p>Versión 1.0 (08/12/2026) · Secuencia de activación, equipo titular/suplente, 8 escenarios de recuperación (E1–E8) y programa de ejercicios 2027.</p>
+            </div>
+            <div class="bcp-overview-grid" id="bcpOverview"></div>
+
+            <div class="bcp-scenarios-wrap">
+              <h4 style="margin-top:1.5rem;">Procedimientos por Escenario de Respuesta y Recuperación (E1–E8)</h4>
+              <div class="bcp-scenario-layout">
+                <div class="bcp-scenario-tabs" id="bcpScenarioTabs" role="tablist" aria-label="Escenarios BCP"></div>
+                <div class="card" id="bcpScenarioDetail" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div style="margin-top:1.5rem;">
+              <h4>Programa de Pruebas y Ejercicios 2027</h4>
+              <div class="table-wrap card">
+                <table class="data-table" id="bcpExercisesTable">
+                  <thead>
+                    <tr>
+                      <th>Ejercicio</th>
+                      <th>Tipo / Escenarios</th>
+                      <th>Frecuencia</th>
+                      <th>Participantes</th>
+                      <th>Criterio de éxito</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
 
           <div class="sub-block">
             <h3>Proyección Financiera y Punto de Equilibrio (MXN)</h3>
@@ -433,15 +467,15 @@
         <div class="section-header">
           <span class="eyebrow">Repositorio Documental para Clientes y Auditores</span>
           <h2>Descarga toda la documentación en PDF</h2>
-          <p>Accede y descarga directamente los 10 documentos oficiales del proyecto: Caso de Negocio, Cédula de Servicio, Balanced Scorecard, Inventario de Activos, Análisis de Riesgos y BIA.</p>
+          <p>Accede y descarga directamente los 11 documentos oficiales del proyecto: Caso de Negocio, Cédula de Servicio, Balanced Scorecard, Inventario de Activos, Análisis de Riesgos, BIA y Plan de Continuidad (BCP).</p>
         </div>
 
         <div class="docs-controls">
           <div class="chip-filters" id="docCategoryFilters" role="group" aria-label="Filtrar documentos por categoría">
-            <button class="chip active" data-cat="all" type="button">Todos (10)</button>
+            <button class="chip active" data-cat="all" type="button">Todos (11)</button>
             <button class="chip" data-cat="comercial" type="button">Comercial y Servicio (2)</button>
             <button class="chip" data-cat="gobierno" type="button">Gobierno de TI (2)</button>
-            <button class="chip" data-cat="riesgos" type="button">Activos, Riesgos y BIA (6)</button>
+            <button class="chip" data-cat="riesgos" type="button">Activos, Riesgos, BIA y BCP (7)</button>
           </div>
           <input type="search" id="docSearch" class="search-input doc-search" placeholder="Filtrar documento por título o tema..." aria-label="Filtrar documentos PDF" />
         </div>

@@ -1333,6 +1333,59 @@ html[data-theme="light"] .theme-icon-dark { display: none; }
 }
 
 /* ==========================================================================
+   BCP Interactive Section
+   ========================================================================== */
+.bcp-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.bcp-scenario-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 1rem;
+  align-items: start;
+  margin-top: 0.85rem;
+}
+
+.bcp-scenario-tabs {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.bcp-scenario-btn {
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.bcp-scenario-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.bcp-scenario-btn.active {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 12%, var(--surface));
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.bcp-scenario-btn strong {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.bcp-scenario-btn small {
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+
+/* ==========================================================================
    Responsive Breakpoints (Tablet & Móvil)
    ========================================================================== */
 @media (max-width: 960px) {
@@ -1341,7 +1394,8 @@ html[data-theme="light"] .theme-icon-dark { display: none; }
   .configurator-grid,
   .arch-layout,
   .two-col-steps,
-  .finance-layout {
+  .finance-layout,
+  .bcp-scenario-layout {
     grid-template-columns: 1fr;
   }
 

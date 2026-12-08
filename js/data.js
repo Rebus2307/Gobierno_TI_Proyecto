@@ -46,6 +46,16 @@ export const COMPANY = {
       responsibilities: "Arquitectura, base de datos relacional, desarrollo del núcleo base y módulos, despliegue en contenedores y respaldos."
     },
     {
+      name: "Edgar Sánchez Catarino",
+      role: "Responsable de comunicación y registro (BCP)",
+      secondaryRole: "Gestión de bitácora, avisos a clientes y documentación de continuidad",
+      type: "Equipo de Continuidad",
+      email: "soporte@engrana.mx",
+      phone: "55 6769 2423",
+      schedule: "Según activación / proyecto",
+      responsibilities: "Apertura de folio y bitácora de activación, comunicación oportuna a clientes con plantillas oficiales y actualización del directorio de contactos."
+    },
+    {
       name: "Equipo Extendido por Proyecto",
       role: "Desarrollador Junior (1–2), Diseñador UX/UI (1), Tester QA (1)",
       secondaryRole: "Contador mensual (CFDI) y Asesor jurídico por evento",
@@ -568,5 +578,173 @@ export const PDF_DOCUMENTS = [
     pages: "Documento completo",
     date: "04/12/2026",
     description: "Evaluación de impacto temporal, MTPD (<24 h), RTO (<12 h), MBCO y estrategias de continuidad de respaldos, bóveda, GitHub y VPS."
+  },
+  {
+    id: "bcp-engrana",
+    title: "Plan de Continuidad del Negocio (BCP · ISO 22301:2019)",
+    category: "riesgos",
+    categoryLabel: "Activos y Continuidad",
+    file: "assets/docs/Plan_de_Continuidad_BCP_Engrana.pdf",
+    pages: "11 páginas",
+    date: "08/12/2026",
+    description: "Plan de Continuidad del Negocio v1.0 (cláusulas 8.4 y 8.5): roles, criterios y secuencia de activación, 8 escenarios de recuperación (E1–E8), comunicación y programa de pruebas 2027."
   }
 ];
+
+export const BCP_DATA = {
+  meta: {
+    version: "1.0",
+    date: "08/12/2026",
+    standard: "ISO 22301:2019 (Cláusulas 8.4 y 8.5)",
+    owner: "Wilfrido Cruz Merlin (Coordinador de continuidad)",
+    authors: "Elaboró: W. Cruz, A. López, E. Sánchez · Revisó: Alan López Hernández · Autorizó: Wilfrido Cruz Merlin"
+  },
+  recoveryOrder: [
+    { priority: 1, process: "ENG_SOP_02 Soporte y mantenimiento", mtpd: "< 5 h", rto: "< 2 h", rpo: "BD clientes: ≤ 7 días (Garantía/Básica) o ≤ 24 h (Plus) · Incidencias ≤ 24 h" },
+    { priority: 2, process: "ENG_INF_03 Infraestructura y respaldos", mtpd: "< 24 h", rto: "< 12 h", rpo: "Credenciales: 0 · Respaldos según póliza" },
+    { priority: 3, process: "ENG_DES_01 Desarrollo e implementación", mtpd: "< 120 h", rto: "< 48 h", rpo: "Código fuente ≤ 1 día · Documentación ≤ 7 días" }
+  ],
+  roles: [
+    { role: "Coordinador de continuidad", owner: "Wilfrido Cruz Merlin", backup: "Alan López Hernández", summary: "Declara activación/desactivación, decide prioridades, autoriza gastos de emergencia y funge como vocero ante clientes." },
+    { role: "Líder de recuperación técnica", owner: "Alan López Hernández", backup: "Wilfrido Cruz Merlin", summary: "Diagnostica, contiene el incidente, ejecuta restauraciones, rotaciones de credenciales, redespliegues y pruebas." },
+    { role: "Responsable de comunicación y registro", owner: "Edgar Sánchez Catarino", backup: "Wilfrido Cruz Merlin", summary: "Abre el folio, lleva la bitácora de activación (Anexo B), envía avisos con plantillas y actualiza contactos." },
+    { role: "Apoyo técnico (honorarios)", owner: "Desarrollador junior y tester", backup: "—", summary: "Cubre tareas de desarrollo y pruebas cuando un socio no está disponible con accesos temporales." }
+  ],
+  levels: [
+    { level: "Nivel 1 · Incidente", severity: "success", desc: "Interrupción resuelta con operación normal de soporte dentro del SLA (ej. error en módulo, caída breve del VPS). Decide: Líder técnico. No activa BCP." },
+    { level: "Nivel 2 · Contingencia", severity: "warning", desc: "Puede superar el RTO o afecta un activo crítico (ej. BD inaccesible > 1 h, pérdida de equipo, ausencia de socio). Decide: Coordinador. Activación parcial." },
+    { level: "Nivel 3 · Crisis", severity: "danger", desc: "Afecta a varios clientes, compromete información o supera el MTPD (ej. ransomware, robo de credenciales, pérdida de repo/respaldos). Activación total." }
+  ],
+  activationSteps: [
+    { step: 1, time: "Inmediato", action: "Detectar el evento (alerta, reporte o equipo) y registrar folio", owner: "Quien lo detecta" },
+    { step: 2, time: "15 min", action: "Evaluar alcance: activos, clientes afectados y riesgo a la información", owner: "Líder de recuperación técnica" },
+    { step: 3, time: "30 min", action: "Clasificar nivel (1, 2 o 3) y decidir activación del BCP", owner: "Coordinador de continuidad" },
+    { step: 4, time: "45 min", action: "Convocar equipo por llamada y abrir bitácora (Anexo B)", owner: "Resp. de comunicación" },
+    { step: 5, time: "1 h (SLA)", action: "Avisar a clientes afectados con plantilla oficial", owner: "Coordinador / Comunicación" },
+    { step: 6, time: "Según RTO", action: "Ejecutar procedimiento del escenario correspondiente (E1–E8)", owner: "Líder de recuperación técnica" }
+  ],
+  scenarios: [
+    {
+      id: "E1",
+      title: "Ransomware o compromiso de BD de cliente",
+      level: "Nivel 3",
+      process: "ENG_SOP_02",
+      assets: "ENG_BD_10, ENG_SIS_09, ENG_RES_15",
+      origin: "Riesgo 480 (el más alto)",
+      target: "< 2 h alternativa provisional · ≤ 1 día hábil recuperación de datos",
+      steps: [
+        "Respuesta (30 min): Aislar el servidor afectado sin apagarlo para conservar evidencia.",
+        "Respuesta (1 h): Rotar credenciales del servidor, BD y nube del cliente; avisar al cliente.",
+        "Recuperación (2 h → ≤ 1 día hábil): Verificar último respaldo íntegro, restaurar en servidor limpio en contenedores y validar RPO con el cliente.",
+        "Retorno (5 días hábiles): Análisis de causa raíz, informe y cierre de controles faltantes."
+      ]
+    },
+    {
+      id: "E2",
+      title: "Robo o compromiso de credenciales / cuentas admin",
+      level: "Nivel 3",
+      process: "ENG_INF_03 / ENG_SOP_02",
+      assets: "ENG_CRE_13, ENG_CTA_19, ENG_REP_02",
+      origin: "Riesgo 448",
+      target: "< 12 h",
+      steps: [
+        "Respuesta (30 min): Bloquear cuenta comprometida y cerrar sesiones activas.",
+        "Respuesta (2 h → 4 h): Rotar contraseñas/llaves SSH (producción primero) y recuperar control vía segundo administrador o códigos de bóveda.",
+        "Recuperación (12 h → ≤ 24 h): Auditar bitácoras de acceso, revertir cambios y notificar a clientes expuestos.",
+        "Retorno (5 días hábiles): Revisión completa de 2FA y depuración de accesos."
+      ]
+    },
+    {
+      id: "E3",
+      title: "Pérdida o indisponibilidad del repositorio de código",
+      level: "Nivel 2",
+      process: "ENG_DES_01",
+      assets: "ENG_REP_02, ENG_COD_01",
+      origin: "Riesgo 312",
+      target: "< 48 h",
+      steps: [
+        "Respuesta (30 min → 1 h): Confirmar falla del proveedor o cuenta; trabajar desde clones locales y congelar despliegues.",
+        "Recuperación (24 h → 48 h): Publicar copia espejo más reciente en servicio Git alterno, integrar cambios locales y ejecutar pruebas.",
+        "Retorno: Sincronizar historial con el repositorio principal al restablecerse."
+      ]
+    },
+    {
+      id: "E4",
+      title: "Falla de respaldos o almacenamiento en la nube",
+      level: "Nivel 2 (3 si hay pérdida)",
+      process: "ENG_INF_03",
+      assets: "ENG_RES_15, ENG_ALM_16",
+      origin: "Infraestructura crítica grado V",
+      target: "< 12 h",
+      steps: [
+        "Respuesta (4 h): Ejecutar respaldo manual (pg_dump / mysqldump) cifrado hacia un segundo destino.",
+        "Recuperación (12 h → 24 h): Corregir tarea automática o habilitar proveedor alterno y validar con restauración de prueba.",
+        "Retorno: Documentar la falla en el informe mensual del cliente."
+      ]
+    },
+    {
+      id: "E5",
+      title: "Ausencia de personal clave",
+      level: "Nivel 2",
+      process: "Los tres procesos",
+      assets: "ENG_PER_06",
+      origin: "Infraestructura crítica grado V",
+      target: "Soporte < 2 h · Desarrollo < 48 h",
+      steps: [
+        "Respuesta (Inmediato → 4 h): El suplente asume el rol y toma el desvío de soporte; se priorizan incidencias críticas/altas.",
+        "Recuperación (48 h → 5 días): Activar desarrollador por honorarios con accesos temporales y renegociar entregas con holgura del 15%.",
+        "Retorno: Revocar accesos temporales y actualizar runbooks al regreso del titular."
+      ]
+    },
+    {
+      id: "E6",
+      title: "Robo, extravío o falla de equipo de cómputo",
+      level: "Nivel 2",
+      process: "ENG_DES_01 / ENG_SOP_02",
+      assets: "ENG_EQU_05, ENG_CRE_13",
+      origin: "Infraestructura crítica grado IV",
+      target: "< 24 h",
+      steps: [
+        "Respuesta (1 h → 2 h): Bloqueo/borrado remoto si fue robo o extravío; cerrar sesiones y rotar credenciales guardadas.",
+        "Recuperación (24 h): Operar soporte desde el otro equipo, rentar/comprar reemplazo con la reserva ($1,556/mes) y clonar repositorios/bóveda.",
+        "Retorno (5 días): Levantar denuncia o garantía y actualizar inventario."
+      ]
+    },
+    {
+      id: "E7",
+      title: "Pérdida de conectividad o energía eléctrica",
+      level: "Nivel 1 (2 si > 2 h)",
+      process: "ENG_SOP_02",
+      assets: "ENG_RED_18, ENG_ENE_20",
+      origin: "Riesgo bajo",
+      target: "< 2 h",
+      steps: [
+        "Respuesta (15 min → 30 min): Cambiar a datos móviles (UPS sostiene módem/router) o transferir mesa de soporte al otro socio.",
+        "Recuperación (2 h): Trasladarse al coworking si la falla supera 2 horas.",
+        "Retorno: Reportar falla al proveedor y registrar tiempo sin servicio."
+      ]
+    },
+    {
+      id: "E8",
+      title: "Caída de la mesa de soporte o del dominio",
+      level: "Nivel 2",
+      process: "ENG_SOP_02",
+      assets: "ENG_MSA_11, ENG_DOM_17",
+      origin: "Riesgo medio",
+      target: "< 1 h",
+      steps: [
+        "Respuesta (30 min): Activar desvío de la línea a celulares y avisar a clientes por el canal alterno.",
+        "Recuperación (4 h): Renovar dominio o corregir registros DNS en el registrador.",
+        "Retorno (1 día): Verificar renovación automática y alertas activas."
+      ]
+    }
+  ],
+  exercises2027: [
+    { name: "Restauración de respaldos", type: "Prueba técnica (E1, E4)", freq: "Trimestral (mar, jun, sep, dic)", participants: "Líder técnico", criteria: "Restauración completa ≤ 1 día hábil dentro del RPO" },
+    { name: "Revisión de accesos y 2FA", type: "Verificación (E2)", freq: "Trimestral", participants: "Líder técnico", criteria: "100% de cuentas con 2FA y ≥ 2 administradores por servicio" },
+    { name: "Ejercicio de escritorio", type: "Discusión guiada (E2, E5, E6)", freq: "Semestral (abr y oct)", participants: "Todo el equipo", criteria: "Cada participante domina su rol y se actualiza el plan" },
+    { name: "Simulacro de mesa de soporte", type: "Simulación (E7, E8)", freq: "Semestral (may y nov)", participants: "Equipo de soporte", criteria: "Desvío activo y respuesta a prueba en ≤ 1 h" },
+    { name: "Simulacro integral", type: "Simulación completa (E1 o E3)", freq: "Anual (agosto)", participants: "Todo el equipo + cliente voluntario", criteria: "Recuperación dentro del RTO y comunicación con plantillas" },
+    { name: "Prueba de copia espejo del repositorio", type: "Prueba técnica (E3)", freq: "Semestral", participants: "Líder técnico", criteria: "El código compila y pasa pruebas desde la copia espejo" }
+  ]
+};

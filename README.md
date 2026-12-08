@@ -1,6 +1,6 @@
 # Engrana Software, S.A.S. — Portal Corporativo y Gobierno de TI (`SIP-001`)
 
-Sitio web interactivo y responsivo diseñado para **Engrana Software, S.A.S.** (*Desarrollo de Sistemas de Información Personalizados y Modulares*), adaptado al contenido oficial de los 10 documentos del proyecto de **Gobierno Corporativo y Gobierno de TI** (IPN — ESCOM, Grupo 7CV4).
+Sitio web interactivo y responsivo diseñado para **Engrana Software, S.A.S.** (*Desarrollo de Sistemas de Información Personalizados y Modulares*), adaptado al contenido oficial de los 11 documentos del proyecto de **Gobierno Corporativo y Gobierno de TI** (IPN — ESCOM, Grupo 7CV4).
 
 ## Funcionalidades principales
 
@@ -11,8 +11,8 @@ Sitio web interactivo y responsivo diseñado para **Engrana Software, S.A.S.** (
   - **Balanced Scorecard 2027** (4 dimensiones, cascada de metas COBIT, 20 estrategias) y **9 KPIs**.
   - **SLA, OLA y Matriz RACI** con simulador de Póliza Plus y resaltado de roles.
   - **Inventario de 20 Activos y Matriz de Riesgos** con búsqueda, filtros por proceso/nivel y filtro de las **10 Infraestructuras Críticas (Grados IV–V)**.
-  - **Continuidad (BIA bajo ISO 22301:2012)** y proyección financiera a 2 años.
-- **Centro de Descargas PDF**: Acceso directo y descarga de los **10 documentos oficiales en formato PDF** desde `assets/docs/`.
+  - **Continuidad (BIA bajo ISO 22301:2012 y BCP bajo ISO 22301:2019)**: Roles titular/suplente, niveles de incidente, secuencia de activación, 8 escenarios de recuperación (`E1`–`E8`), programa de ejercicios 2027 y proyección financiera a 2 años.
+- **Centro de Descargas PDF**: Acceso directo y descarga de los **11 documentos oficiales en formato PDF** desde `assets/docs/`.
 - **Diseño Responsivo y Tema Claro/Oscuro**: Adaptado para computadoras, tabletas y teléfonos móviles.
 
 ## Estructura del proyecto
@@ -20,9 +20,9 @@ Sitio web interactivo y responsivo diseñado para **Engrana Software, S.A.S.** (
 ```text
 ├── index.html          # Estructura principal del portal
 ├── styles/main.css     # Sistema de diseño responsivo (Dark/Light)
-├── js/data.js          # Datos estructurados de los 10 documentos
+├── js/data.js          # Datos estructurados de los 11 documentos
 ├── js/app.js           # Lógica interactiva, filtros y cotizador
-├── assets/docs/        # 10 documentos listos para descarga en PDF
+├── assets/docs/        # 11 documentos listos para descarga en PDF
 ├── Documentos/         # Documentos fuente originales (.pdf, .doc, .xlsx)
 └── .nojekyll           # Desactiva Jekyll para servir directo en GitHub Pages
 ```

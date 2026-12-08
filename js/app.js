@@ -12,6 +12,7 @@ import {
   SLA_PRIORITIES,
   RACI_MATRIX,
   BIA_PROCESSES,
+  BCP_DATA,
   ASSETS_RISKS,
   PDF_DOCUMENTS
 } from "./data.js";
@@ -117,6 +118,7 @@ const state = {
   riskProcess: "all",
   riskLevel: "all",
   icOnly: false,
+  selectedBcpScenario: "E1",
   docCategory: "all",
   docSearch: ""
 };
@@ -503,6 +505,103 @@ function initGovernanceTabs() {
       <td style="${row.bold ? "font-weight:700;" : ""}">${row.y2}</td>
     </tr>
   `).join("");
+
+  renderBCP();
+}
+
+function renderBCP() {
+  document.getElementById("bcpOverview").innerHTML = `
+    <article class="card">
+      <span class="mono-tag">NIVELES DE INCIDENTE</span>
+      <h4>Criterios de Activación del BCP</h4>
+      <div style="display:grid;gap:0.6rem;margin-top:0.75rem;">
+        ${BCP_DATA.levels.map((l) => `
+          <div style="padding:0.65rem;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
+            <span class="badge badge-${l.severity}">${l.level}</span>
+            <p style="font-size:0.82rem;margin:0.35rem 0 0;">${l.desc}</p>
+          </div>
+        `).join("")}
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="mono-tag">SECUENCIA DE ACTIVACIÓN (0 → RTO)</span>
+      <h4>Respuesta Escalonada</h4>
+      <ol class="timeline-list" style="margin-top:0.75rem;">
+        ${BCP_DATA.activationSteps.map((s) => `
+          <li>
+            <span class="step-num">${s.step}</span>
+            <div>
+              <strong>${s.time} · ${s.action}</strong>
+              <p style="font-size:0.78rem;color:var(--text-muted);margin:0;">Responsable: ${s.owner}</p>
+            </div>
+          </li>
+        `).join("")}
+      </ol>
+    </article>
+
+    <article class="card">
+      <span class="mono-tag">EQUIPO DE CONTINUIDAD</span>
+      <h4>Roles Titular y Suplente</h4>
+      <div style="display:grid;gap:0.55rem;margin-top:0.75rem;">
+        ${BCP_DATA.roles.map((r) => `
+          <div style="padding:0.6rem 0.75rem;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
+            <strong style="font-size:0.86rem;">${r.role}</strong>
+            <div style="font-size:0.78rem;color:var(--primary);margin:0.15rem 0;">Titular: ${r.owner} · Suplente: ${r.backup}</div>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin:0;">${r.summary}</p>
+          </div>
+        `).join("")}
+      </div>
+    </article>
+  `;
+
+  document.querySelector("#bcpExercisesTable tbody").innerHTML = BCP_DATA.exercises2027.map((ex) => `
+    <tr>
+      <td><strong>${ex.name}</strong></td>
+      <td>${ex.type}</td>
+      <td>${ex.freq}</td>
+      <td>${ex.participants}</td>
+      <td style="font-size:0.82rem;">${ex.criteria}</td>
+    </tr>
+  `).join("");
+
+  renderBcpScenario();
+}
+
+function renderBcpScenario() {
+  const tabs = document.getElementById("bcpScenarioTabs");
+  const detail = document.getElementById("bcpScenarioDetail");
+
+  tabs.innerHTML = BCP_DATA.scenarios.map((sc) => `
+    <button class="bcp-scenario-btn ${sc.id === state.selectedBcpScenario ? "active" : ""}" data-sc="${sc.id}" role="tab" aria-selected="${sc.id === state.selectedBcpScenario}" type="button">
+      <strong>${sc.id}. ${sc.title}</strong>
+      <small>${sc.level} · Objetivo: ${sc.target}</small>
+    </button>
+  `).join("");
+
+  const cur = BCP_DATA.scenarios.find((s) => s.id === state.selectedBcpScenario) || BCP_DATA.scenarios[0];
+  detail.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+      <span class="mono-tag">ESCENARIO ${cur.id} · ${cur.process}</span>
+      <span class="badge ${cur.level.includes("3") ? "badge-danger" : "badge-warning"}">${cur.level}</span>
+    </div>
+    <h3>${cur.title}</h3>
+    <div class="bia-metrics">
+      <div class="bia-metric"><small>Activos involucrados</small><strong>${cur.assets}</strong></div>
+      <div class="bia-metric"><small>Origen / Riesgo</small><strong>${cur.origin}</strong></div>
+    </div>
+    <p style="font-size:0.86rem;"><strong>Objetivo de recuperación:</strong> ${cur.target}</p>
+    <ul class="feature-list">
+      ${cur.steps.map((st) => `<li>✓ ${st}</li>`).join("")}
+    </ul>
+  `;
+
+  tabs.querySelectorAll("[data-sc]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.selectedBcpScenario = btn.dataset.sc;
+      renderBcpScenario();
+    });
+  });
 }
 
 function renderSLA() {
